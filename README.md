@@ -1,76 +1,45 @@
-**🐶🐱 Dog vs Cat Image Classification using Deep Learning
-📌 Overview**
+# Dog vs Cat Image Classification using CNN
 
-This project builds an image classification model using deep learning to distinguish between images of dogs and cats. It leverages Convolutional Neural Networks (CNNs) to automatically learn visual patterns and classify images with high accuracy.
+A binary image-classification project using a convolutional neural network to distinguish between dog and cat images.
 
-**🎯 Problem Statement**
+## Notebooks
 
-Image classification is a fundamental problem in computer vision.
-The goal of this project is to:
+- [Original notebook](%F0%9F%90%B6%F0%9F%90%B1%20Dog%20vs%20Cat%20Image%20Classification%20using%20Deep%20Learning.ipynb): original CNN experiment and single-image prediction workflow.
+- [Improved notebook](Dog_Cat_CNN_Improved.ipynb): corrected and reproducible workflow with separate training augmentation, validation split, deterministic test preprocessing, early stopping, test metrics, model saving, and optional single-image prediction.
 
-Accurately classify images as dog or cat
-Learn visual features automatically using deep learning
-Build a scalable model for real-world image recognition tasks
-**🏗️ Project Architecture**
-Image Dataset (Dogs vs Cats)
-        ↓
-Data Preprocessing
-(Resize, Normalize, Augmentation)
-        ↓
-CNN Model Building
-(Conv Layers + Pooling + Dense)
-        ↓
-Model Training
-(Forward + Backpropagation)
-        ↓
-Model Evaluation
-(Accuracy, Loss)
-        ↓
-Prediction
-(Dog / Cat)
-**📊 Dataset**
-Images of dogs and cats
-Labeled dataset for supervised learning
-Typically sourced from Kaggle
-**⚙️ Approach**
-1. Data Preprocessing
-Resized images to fixed dimensions
-Normalized pixel values (0–1)
-Applied data augmentation (flip, rotate)
+## Dataset folder structure
 
-**👉 Why?**
-Improves model generalization and prevents overfitting
+Download and extract a labeled dog/cat image dataset with this structure:
 
-2. Model Building (CNN)
-Convolution layers → extract features
-Pooling layers → reduce dimensions
-Dense layers → classification
+```text
+cnn_dataset/
+  training_set/
+    cats/
+    dogs/
+  test_set/
+    cats/
+    dogs/
+```
 
-**👉 Why CNN?**
-Best suited for image data and spatial feature extraction
+Update `DATA_ROOT` in the improved notebook if the dataset folder is stored elsewhere. The folder names define class labels; inspect the printed class mapping before interpreting predictions.
 
-3. Model Training
-Used training dataset to learn patterns
-Applied backpropagation and optimization
-4. Model Evaluation
-Measured accuracy and loss on validation data
-5. Prediction
-Model predicts:
-Dog 🐶
-Cat 🐱
-**📈 Results**
-Achieved high accuracy in classifying images
-Model successfully learned visual patterns such as shape, texture, and edges
-**🚀 Features**
-Deep learning-based image classification
-CNN architecture
-Data augmentation
-Real-world computer vision application
-**🛠️ Tech Stack**
-Python
-TensorFlow / Keras
-NumPy
-Matplotlib
-**▶️ How to Run**
-pip install tensorflow numpy matplotlib
-python main.py
+## Workflow
+
+1. Load training and test images from folders.
+2. Apply augmentation only to the training subset.
+3. Reserve a validation subset for early stopping.
+4. Train a CNN with convolution, pooling, dropout, and sigmoid output layers.
+5. Evaluate on the separate test directory with a classification report and confusion matrix.
+6. Save the model as `dog_cat_cnn.keras`.
+
+## Tools
+
+Python, TensorFlow/Keras, NumPy, Matplotlib, scikit-learn.
+
+## Run
+
+Open `Dog_Cat_CNN_Improved.ipynb` in Jupyter or Google Colab, set `DATA_ROOT`, install the dependencies, and run all cells. A GPU is helpful but not required for a small experiment.
+
+## Notes
+
+The class-index mapping depends on directory names and must be checked. No accuracy value is claimed here because the improved notebook has not been run against the user's dataset in this environment. Confidence scores are not guarantees of correctness.
