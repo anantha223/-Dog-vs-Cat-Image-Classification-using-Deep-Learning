@@ -55,11 +55,32 @@ The notebook currently uses the Google Colab paths `/content/cnn_dataset/trainin
 
 A GPU can reduce training time, but is not essential.
 
-## Evaluation status
+## Final evaluation results
 
-The notebook currently contains a **previous saved test accuracy of 87.9%** on 5,000 test images (2,500 cats and 2,500 dogs). This result was produced before the validation-preprocessing correction committed to the improved notebook. It is retained here only as a historical notebook output, **not as the final result of the corrected workflow**.
+The corrected notebook was run in Google Colab. On the held-out test set of 5,000 images (2,500 cats and 2,500 dogs), the model achieved **87.9% accuracy**.
 
-Run the corrected notebook from the beginning to generate fresh training and test results before using an accuracy figure in a resume, portfolio, or project summary. Do not compare runs unless the dataset split and preprocessing are consistent.
+### Classification report
+
+| Metric | Cats | Dogs |
+|---|---:|---:|
+| Precision | 0.90 | 0.86 |
+| Recall | 0.86 | 0.90 |
+| F1-score | 0.88 | 0.88 |
+| Support | 2,500 | 2,500 |
+
+- Macro average F1-score: 0.88
+- Weighted average F1-score: 0.88
+
+### Confusion matrix
+
+Rows represent actual classes and columns represent predicted classes.
+
+| Actual / Predicted | Cats | Dogs |
+|---|---:|---:|
+| Cats | 2,146 | 354 |
+| Dogs | 251 | 2,249 |
+
+The model correctly classified 4,395 of the 5,000 test images. Accuracy is calculated from the confusion matrix (4,395 / 5,000 = 87.9%); the classification report displays the rounded value as 0.88. These results are from the user's Colab run and may vary with a different training run or data split.
 
 ## Limitations
 
